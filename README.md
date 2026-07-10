@@ -1,51 +1,84 @@
-# interview-handbook
+# interview-prep-skill
 
-A Claude Code skill that turns a resume + job description into a long, specific, ready-to-rehearse interview prep handbook (in Chinese) — company research, JD breakdown, resume-to-JD matching matrix, self-introduction script, a categorized question bank with answer frameworks, domain crash course, scenario drills, questions to ask the interviewer, a day-of checklist, and quick-reference cards.
+**[中文版 README](README.zh-CN.md)**
 
-一个 Claude Code 技能(skill):把一份简历和一份 JD,变成一份可以直接拿去背、拿去练的长篇《面试准备手册》(中文),覆盖公司研究、JD 逐条拆解、简历匹配矩阵、自我介绍逐字稿、分类问题库与参考话术、专业知识速成、情景题演练、反向提问、当天执行清单与速记卡。
+A [Claude Skill](https://www.anthropic.com/news/agent-skills) that turns a resume and a job description into a long, specific, ready-to-rehearse interview preparation handbook. The output is written in Chinese, since the workflow, terminology, and tone are tuned for the Chinese job market — company research, JD breakdown, competitor landscape, and interview conventions all assume a Chinese-language interview.
 
-## What's inside / 目录结构
+It does not produce generic advice like "highlight your communication skills." Every recommended talking point is written as a first-person sentence the candidate can say out loud, built from real details pulled out of their actual resume.
+
+## What it produces
+
+A single Markdown handbook (typically 300–700 lines, 10,000–20,000+ Chinese characters) with twelve chapters:
+
+1. Role deep-dive — the JD broken into 4–6 competency modules, each decoded (what it literally says vs. what it's actually testing for)
+2. Resume-to-JD matching matrix — every JD module mapped to supporting resume experience, with gaps called out explicitly
+3. Company & industry research — recent developments, business unit context, competitive landscape, industry trends (all searched live, not recalled from training data)
+4. Weakness handling — the gaps identified in step 2, with a concrete response strategy for each
+5. Self-introduction script — a full first-person script the candidate can rehearse
+6. Question bank — 15+ questions across six categories (motivation, resume deep-dive, competency, domain knowledge, situational/behavioral, business understanding), each with the real intent behind it and a suggested answer built from the candidate's own experience
+7. Domain knowledge crash course — role-specific concepts, workflows, and terminology
+8. Scenario drills — situational exercises relevant to the role
+9. Questions to ask the interviewer
+10. Day-of execution checklist
+11–12. Quick-reference cards for last-minute review
+
+Chapter emphasis is adjusted by role type (e.g. product/growth roles get more competitive analysis and product-sense drills; research/analyst roles get more domain-knowledge depth; sales/BD roles get more objection-handling scripts).
+
+## Repository structure
 
 ```
-interview-handbook/
-├── SKILL.md                          # Skill definition & workflow (the entry point)
+interview-prep-skill/
+├── interview-handbook.skill          # Packaged skill (zip) — upload this directly to Claude.ai
+├── SKILL.md                          # Skill definition: triggers, workflow, writing standards
 └── references/
-    ├── handbook-template.md          # 12-chapter handbook template with worked examples
-    └── question-bank.md              # Categorized interview questions + answer frameworks (STAR/SCQA/hypothesis tree)
+    ├── handbook-template.md          # The 12-chapter template with worked examples
+    └── question-bank.md              # Six question categories + answer frameworks (STAR / SCQA / hypothesis tree)
 ```
 
-- **`SKILL.md`** — Defines when the skill triggers, the end-to-end workflow (confirm inputs → research → build a JD-to-resume matching matrix → write chapter by chapter → deliver), and the writing standards the output must follow.
-- **`references/handbook-template.md`** — The 12-chapter structure every handbook follows, with a section-by-section writing guide and example output.
-- **`references/question-bank.md`** — Six categories of interview questions (motivation, resume deep-dive, competency, domain knowledge, situational/behavioral, business understanding) with what each question is really probing for and how to structure an answer.
+## Requirements
 
-## Requirements / 使用要求
+This skill needs **web search**. The workflow explicitly requires 8–20 live searches per handbook (recent company news, competitors, industry trends, real interview reports) because it treats the model's training data as out of date by default. Run it in an environment where Claude has search enabled — Claude.ai, Claude Code with web search, or an Agent SDK build with a search tool wired in.
 
-This skill is designed for **Claude Code** (or any Claude Agent SDK-based agent) with web search enabled — the workflow explicitly requires 8–20 live searches per handbook (company news, competitors, industry trends, real interview experiences) rather than relying on the model's training data, which is treated as out of date by default.
+## Installation
 
-本技能面向 **Claude Code**(或基于 Claude Agent SDK 的智能体)设计,需要联网搜索能力——工作流要求每份手册进行 8 到 20 次实时检索(公司动态、竞品、行业趋势、真实面经),而不是依赖模型可能过时的训练数据。
+**Option 1 — Claude.ai (web or desktop app)**
 
-## Installation / 安装方式
+Settings → Capabilities → Skills → Upload skill → select [`interview-handbook.skill`](interview-handbook.skill) from this repo.
 
-Copy the `interview-handbook/` directory into your Claude Code skills directory (e.g. `~/.claude/skills/` for personal skills, or a project's `.claude/skills/`), or package it as a plugin skill following Anthropic's skill packaging conventions.
+**Option 2 — Claude Code, personal skill (available in every project)**
 
-将 `interview-handbook/` 目录复制到你的 Claude Code 技能目录下(例如个人技能目录 `~/.claude/skills/`,或项目内的 `.claude/skills/`),或按 Anthropic 的插件打包规范将其打包为插件技能。
+```bash
+git clone https://github.com/MochiaoChen/interview-prep-skill.git
+mkdir -p ~/.claude/skills
+cp -r interview-prep-skill/SKILL.md interview-prep-skill/references ~/.claude/skills/interview-handbook/
+```
 
-## Usage / 使用方法
+**Option 3 — Claude Code, project-scoped skill**
 
-Trigger it naturally in conversation by providing (or mentioning) a resume and a job description — for example:
+```bash
+mkdir -p .claude/skills/interview-handbook
+cp -r /path/to/interview-prep-skill/SKILL.md /path/to/interview-prep-skill/references .claude/skills/interview-handbook/
+```
 
-在对话中自然触发即可,提供(或提及)简历和 JD,例如:
+Either way, the folder must be named `interview-handbook/` and must contain `SKILL.md` at its root with `references/` alongside it — that's the layout Claude Code scans for.
+
+## Usage
+
+Just mention a resume and a job description in conversation — no slash command needed, the skill triggers on natural phrasing:
 
 - "帮我准备面试,这是我的简历和 JD"
 - "明天要面试了,是字节的产品经理岗"
 - "prep me for this interview" (with a resume/JD attached or pasted)
 
-The skill will ask for a few optional high-value details (interview time, round, format) once, then produce a single long Markdown document (typically 300–700 lines / 10,000–20,000+ Chinese characters) covering all twelve chapters, tailored to the specific role and candidate.
+What happens next:
 
-技能会一次性询问几个可选但能显著提升质量的信息(面试时间、轮次、形式),随后生成一份完整的长篇 Markdown 文档(通常 300 至 700 行、一万到两万余字),覆盖全部十二章内容,并针对具体岗位与候选人定制。
+1. The skill confirms it has a resume, a JD, and the candidate's name. If you only give it those two, it proceeds without asking for more — it just covers both an HR-round and a business-round generically.
+2. It optionally asks once for interview time, round, format, and referral channel, if you want a more tailored handbook.
+3. It runs the research pass (searches company news, competitors, industry trends, role-specific interview reports).
+4. It builds the resume-to-JD matching matrix before writing anything.
+5. It writes the handbook chapter by chapter, following `references/handbook-template.md`.
+6. It delivers a single Markdown file, typically named `{candidate}_{company}{role}面试准备手册.md`.
 
 ## License
 
 MIT — see [LICENSE](LICENSE).
-
-MIT 协议——详见 [LICENSE](LICENSE)。
