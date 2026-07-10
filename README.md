@@ -46,6 +46,6 @@ The skill will ask for a few optional high-value details (interview time, round,
 
 ## License
 
-No license specified — all rights reserved by the author unless stated otherwise.
+MIT — see [LICENSE](LICENSE).
 
-未指定许可协议——除非另有说明,版权归作者所有。
+MIT 协议——详见 [LICENSE](LICENSE)。
