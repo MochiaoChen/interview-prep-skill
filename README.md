@@ -60,6 +60,19 @@ mkdir -p .claude/skills/interview-handbook
 cp -r /path/to/interview-prep-skill/SKILL.md /path/to/interview-prep-skill/references .claude/skills/interview-handbook/
 ```
 
+**Option 4 — Just ask Claude to install it (prompt-based)**
+
+No manual cloning needed — paste this into Claude Code and let it do the work:
+
+```
+Clone https://github.com/MochiaoChen/interview-prep-skill and install the
+interview-handbook skill into ~/.claude/skills/interview-handbook/ (personal
+skill, available in every project). The folder needs SKILL.md at its root
+with references/ alongside it — copy only those, not the README or LICENSE.
+```
+
+Swap `~/.claude/skills/` for `.claude/skills/` in the current project if you want it project-scoped instead.
+
 Either way, the folder must be named `interview-handbook/` and must contain `SKILL.md` at its root with `references/` alongside it — that's the layout Claude Code scans for.
 
 ## Usage

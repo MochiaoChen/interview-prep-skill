@@ -60,6 +60,19 @@ mkdir -p .claude/skills/interview-handbook
 cp -r /path/to/interview-prep-skill/SKILL.md /path/to/interview-prep-skill/references .claude/skills/interview-handbook/
 ```
 
+**方式四——直接叫 Claude 帮你装(prompt 安装)**
+
+不用自己动手 clone,把下面这段话粘给 Claude Code 就行:
+
+```
+帮我把 https://github.com/MochiaoChen/interview-prep-skill 这个仓库 clone 下来,
+把 interview-handbook 技能装到 ~/.claude/skills/interview-handbook/ 目录下
+(个人技能,所有项目都能用)。这个目录下只需要根目录的 SKILL.md 和旁边的
+references/,不要把 README 和 LICENSE 也拷过去。
+```
+
+如果想装成项目级技能,把 `~/.claude/skills/` 换成当前项目下的 `.claude/skills/` 就行。
+
 无论哪种方式,文件夹都必须命名为 `interview-handbook/`,根目录下要有 `SKILL.md`,旁边放 `references/`——这是 Claude Code 扫描技能时认的目录结构。
 
 ## 使用方法
