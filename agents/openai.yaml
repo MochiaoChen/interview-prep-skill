@@ -1,0 +1,5 @@
+interface:
+  display_name: "Job Seeking"
+  short_description: "Job application delivery and interview preparation"
+  default_prompt: "Use $job-seeking to manage my resume, apply to a role, or prepare me for the interview."
+
